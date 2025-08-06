@@ -46,7 +46,30 @@ const FurnitureList = () => {
 
   return (
     <div className="container">
-  <header className="header">VANEKA SHOP</header>
-    </div>)}    
+      <header className="header">VANEKA SHOP</header>
+      <div className="grid">
+        {furnitureItems.map(item => (
+          <div key={item.id} className="card">
+          <img src={item.image} alt={item.title} className="image-class" />
+          <h2>{item.title}</h2>
+          <p className="description">{item.description}</p>
+          <p className="price">{item.price} USD</p>
+          <button className="button" onClick={() => handleAddToCartClick(item)}>เพิ่มเข้าตะกร้า</button>
+      </div>
+    ))}
+  </div>
+  {showModal && selectedItem && (
+    <div className="modal-overlay">
+      <div className="modal-box">
+        <h2>ยืนยันการเพิ่มสินค้า</h2>
+        <p>คุณต้องการเพิ่ม <strong>{selectedItem.title}</strong> เข้าตะกร้าหรือไม่?</p>
+        <div className="modal-buttons">
+          <button className="modal-button cancel" onClick={cancelAddToCart}>ยกเลิก</button>
+          <button className="modal-button confirm" onClick={confirmAddToCart}>ยืนยัน</button>
+        </div>
+      </div>
+    </div>
+  )}
+</div>)}    
 
 export default FurnitureList;
